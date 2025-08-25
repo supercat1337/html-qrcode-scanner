@@ -1,153 +1,82 @@
-# QR Code Generator Web App
+# HTML QR Code Scanner
 
-A lightweight, client-side web application that generates QR codes from text input with a clean and intuitive interface.
+A lightweight, pure JavaScript QR code scanner that works with image files and clipboard paste. No external dependencies required - just a single HTML file!
 
-## 🌟 Features
+![QR Code Scanner](https://img.shields.io/badge/QR-Scanner-green) ![Pure JavaScript](https://img.shields.io/badge/Pure-JavaScript-yellow) ![Lightweight](https://img.shields.io/badge/Lightweight-6KB-blue)
 
--   **Instant QR Generation**: Convert text to QR codes in real-time
--   **Paste Functionality**: One-click paste from clipboard
--   **Clean UI**: Modern, responsive design that works on all devices
--   **No Server Required**: Everything happens locally in your browser
--   **Text Validation**: Smart length validation with visual feedback
--   **High Quality**: SVG-based QR codes for crisp rendering
--   **Privacy Focused**: Your data never leaves your device
+## 🌟 Live Demo
 
-## 🚀 Live Demo
+Try it out here: [https://supercat1337.github.io/html-qrcode-scanner/](https://supercat1337.github.io/html-qrcode-scanner/)
 
-[View Live Application](https://supercat1337.github.io/qr-code-generator/)
+## ✨ Features
 
-## 📦 Installation & Usage
+-   **Multiple Input Methods**:
+    -   Drag & drop image files
+    -   Click to select file
+    -   Paste from clipboard (Ctrl+V)
+-   **Smart QR Detection**: Automatically crops and displays only the QR code area
+-   **Visual Feedback**: Shows detection boundaries with corner markers
+-   **Copy & Clear**: Easy copy to clipboard and clear results functionality
+-   **Responsive Design**: Works on desktop and mobile devices
+-   **Zero Dependencies**: Pure JavaScript with jsQR library included
 
-### Option 1: Direct Download
+## 🚀 Quick Start
 
-1. Download all files from the repository
-2. Open `index.html` in any modern web browser
-3. Start generating QR codes instantly!
+1. **Clone the repository**:
 
-### Option 2: Clone Repository
+    ```bash
+    git clone https://github.com/supercat1337/html-qrcode-scanner.git
+    ```
 
-```bash
-git clone https://github.com/supercat1337/html-qrcode-scanner.git
-cd html-qrcode-scanner
-# Open index.html in your browser
-```
+2. **Open in browser**:
+   Simply open `index.html` in your web browser or use a local server.
 
-### Option 3: Deploy to Web Server
+3. **Start scanning**:
+    - Drag an image with QR code onto the drop area
+    - Click to select an image file
+    - Or paste an image from clipboard (Ctrl+V)
 
-Upload all files to your web server or hosting platform (Netlify, Vercel, GitHub Pages, etc.)
+## 🛠️ How It Works
 
-## 🎯 How to Use
+The scanner uses the excellent [jsQR](https://github.com/cozmo/jsQR) library to detect and decode QR codes from images. The process:
 
-1. **Enter Text**: Type or paste your text into the textarea
-2. **Generate**: Click "Generate QR Code" or press Enter
-3. **Paste**: Use "Paste Text" to quickly insert from clipboard
-4. **Clear**: Reset everything with the "Clear" button
-5. **Download**: Right-click on the QR code to save the image
+1. **Image Loading**: Images are loaded via FileReader API
+2. **QR Detection**: jsQR analyzes the image data to find QR codes
+3. **Smart Cropping**: Only the detected QR code area is displayed
+4. **Visual Feedback**: Green boundary and red corner markers show detection area
+5. **Text Extraction**: Decoded text is displayed in the results area
 
-### Browser Requirements
+## 🎯 Usage Examples
 
--   **Chrome**: 60+
--   **Firefox**: 55+
--   **Safari**: 13+
--   **Edge**: 79+
--   **Mobile**: iOS Safari, Chrome Mobile
+-   Scan QR codes from screenshots
+-   Read contact information from vCards
+-   Open URLs encoded in QR codes
+-   Copy Wi-Fi credentials from QR codes
+-   Extract text from any QR code image
 
-### Technologies Used
+## 📋 Browser Support
 
--   **Pure JavaScript**: No frameworks or build tools required
--   **qrcode-scanner**: Lightweight library (~8 KB)
--   **SVG Rendering**: High-quality vector QR codes
--   **Clipboard API**: Modern paste functionality
--   **CSS Grid/Flexbox**: Responsive layout
+| Browser         | Support         |
+| --------------- | --------------- |
+| Chrome          | ✅ Full support |
+| Firefox         | ✅ Full support |
+| Safari          | ✅ Full support |
+| Edge            | ✅ Full support |
+| Mobile Browsers | ✅ Full support |
 
-## 🔧 Customization
+## 🔧 Technical Details
 
-### Modify Styling
-
-Edit the `<style>` section in `index.html` to customize colors, sizes, and layout:
-
-```css
-/* Example customization */
-#generateBtn {
-    background-color: #ff6b6b; /* Change button color */
-}
-
-textarea {
-    height: 150px; /* Increase textarea height */
-}
-```
-
-### Change Maximum Length
-
-Modify the `maxlength` attribute in the textarea:
-
-```html
-<textarea id="textInput" maxlength="2000">...</textarea>
-```
-
-### Add Download Button
-
-Add this JavaScript to enable QR code downloads:
-
-```javascript
-// Add to your QRCodeGenerator class
-addDownloadButton() {
-    const downloadBtn = document.createElement('button');
-    downloadBtn.textContent = 'Download QR Code';
-    downloadBtn.addEventListener('click', () => this.downloadQRCode());
-    this.qrCodeContainer.appendChild(downloadBtn);
-}
-```
-
-## 📱 Responsive Design
-
-The application is fully responsive and works on:
-
--   **Desktop computers** (600px max-width layout)
--   **Tablets** (adaptive layout)
--   **Mobile phones** (touch-friendly buttons)
--   **Print media** (QR codes remain clear when printed)
-
-## 🔒 Privacy & Security
-
--   **No Tracking**: Zero analytics or tracking scripts
--   **No Data Collection**: All processing happens locally
--   **No External Requests**: Works completely offline after loading
--   **Secure**: Uses modern Clipboard API with user permission
-
-## 🌐 Browser Compatibility
-
-| Feature           | Chrome | Firefox | Safari | Edge |
-| ----------------- | ------ | ------- | ------ | ---- |
-| QR Generation     | ✅     | ✅      | ✅     | ✅   |
-| Clipboard Paste   | ✅     | ✅      | ✅     | ✅   |
-| SVG Rendering     | ✅     | ✅      | ✅     | ✅   |
-| Responsive Design | ✅     | ✅      | ✅     | ✅   |
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Paste not working**:
-
-    - Ensure you're using HTTPS
-    - Grant clipboard permissions when prompted
-
-2. **QR code not generating**:
-
-    - Check browser console for errors
-    - Ensure JavaScript is enabled
-
-3. **Layout issues**:
-    - Clear browser cache
-    - Try a different browser
-
-### Debug Mode
-
-Open browser developer tools (F12) to see detailed error messages and generation logs.
+-   **Library**: jsQR (6KB minified)
+-   **Image Formats**: JPEG, PNG, GIF, BMP
+-   **QR Standards**: All standard QR code versions
+-   **Performance**: Fast client-side processing
 
 ## 📄 License
 
-## MIT License - feel free to use this application for personal or commercial projects.
+This project is open source and available under the [MIT License](LICENSE).
 
-**Note**: This is a static web application - no installation, no build process, just open and use!
+---
+
+⭐ **Star this repo if you found it useful!** ⭐
+
+Made with ❤️ by [supercat1337](https://github.com/supercat1337)
