@@ -1,8 +1,6 @@
 # HTML QR Code Scanner
 
-A lightweight, pure JavaScript QR code scanner that works with image files and clipboard paste. No external dependencies required - just a single HTML file!
-
-![QR Code Scanner](https://img.shields.io/badge/QR-Scanner-green) ![Pure JavaScript](https://img.shields.io/badge/Pure-JavaScript-yellow) ![Lightweight](https://img.shields.io/badge/Lightweight-6KB-blue)
+A lightweight, pure JavaScript QR code scanner that works with image files and clipboard paste.
 
 ## 🌟 Live Demo
 
